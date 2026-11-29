@@ -592,27 +592,12 @@ export function AIServicesExperience({ onOpenContact }) {
   };
 
 
-  const posterConfigs = {
-    'ai-services': {
-      src: '/assets/ai-services-poster.jpg',
-      alt: 'AI & Business Automation Services',
-      laserColor: 'via-cyan-300/35',
-      badge: 'AI Services'
-    },
-    'tours-travels': {
-      src: '/assets/tours-travels-poster.jpg',
-      alt: 'Tours & Travels Enquiry Management',
-      laserColor: 'via-teal-300/40',
-      badge: 'Tours & Travels'
-    },
-    'real-estate': {
-      src: '/assets/real-estate-poster.jpg',
-      alt: 'Real Estate Lead Management',
-      laserColor: 'via-blue-300/40',
-      badge: 'Real Estate Hub'
-    }
+  const activePoster = {
+    src: '/assets/ai-services-poster.jpg',
+    alt: 'AI Services',
+    laserColor: 'via-cyan-300/35',
+    badge: 'AI Services'
   };
-  const activePoster = posterConfigs[selectedIndustryOption] || posterConfigs['ai-services'];
 
   return (
     <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-12 sm:pb-16 text-[#082B59]">
@@ -695,67 +680,57 @@ export function AIServicesExperience({ onOpenContact }) {
                   }}
                   className="relative rounded-[22px] sm:rounded-[26px] aspect-[16/10] w-full bg-slate-100 border border-slate-200 shadow-lg shadow-blue-900/8 group overflow-hidden cursor-default transition-shadow duration-500 hover:shadow-2xl hover:shadow-blue-900/12"
                 >
-                  {/* Dynamic Poster Picture with Smooth Crossfade Animation */}
-                  <AnimatePresence mode="wait">
-                    <motion.img
-                      key={activePoster.src}
-                      src={activePoster.src}
-                      alt={activePoster.alt}
-                      initial={{ opacity: 0, scale: 0.98 }}
-                      animate={{ opacity: 1, scale: 1.05 }}
-                      exit={{ opacity: 0, scale: 1.02 }}
-                      transition={{ duration: 0.45, ease: 'easeOut' }}
-                      style={(isTouchDevice || shouldReduceMotion) ? {} : {
-                        x: parallaxImgX,
-                        y: parallaxImgY
-                      }}
-                      className="w-full h-full object-cover object-center rounded-[20px] sm:rounded-[24px] relative z-10 pointer-events-none select-none transition-transform duration-700 ease-out"
-                    />
-                  </AnimatePresence>
+                  {/* Fixed AI Services Poster Picture */}
+                  <motion.img
+                    src={activePoster.src}
+                    alt={activePoster.alt}
+                    style={(isTouchDevice || shouldReduceMotion) ? {} : {
+                      x: parallaxImgX,
+                      y: parallaxImgY
+                    }}
+                    className="w-full h-full object-cover object-center rounded-[20px] sm:rounded-[24px] relative z-10 pointer-events-none select-none transition-transform duration-700 ease-out"
+                  />
 
-                  {selectedIndustryOption === 'ai-services' && (
+                  {/* Neural Graph Overlay matching AI Services Poster */}
+                  <svg aria-hidden="true" viewBox="0 0 100 100" className="absolute inset-0 z-20 h-full w-full fill-none stroke-cyan-100/70">
+                    <path d="M8 47 20 35 31 43 43 27 55 38 68 23 81 34 94 24M7 64 19 54 31 63 43 51 56 60 68 47 81 56 94 45" strokeDasharray="1.5 3" />
+                    <circle cx="20" cy="35" r="1.1" /><circle cx="43" cy="27" r="1.1" />
+                    <circle cx="68" cy="23" r="1.1" /><circle cx="81" cy="34" r="1.1" />
+                    <circle cx="31" cy="63" r="1.1" /><circle cx="56" cy="60" r="1.1" />
+                  </svg>
+                  {!shouldReduceMotion && (
                     <>
-                      <svg aria-hidden="true" viewBox="0 0 100 100" className="absolute inset-0 z-20 h-full w-full fill-none stroke-cyan-100/70">
-                        <path d="M8 47 20 35 31 43 43 27 55 38 68 23 81 34 94 24M7 64 19 54 31 63 43 51 56 60 68 47 81 56 94 45" strokeDasharray="1.5 3" />
-                        <circle cx="20" cy="35" r="1.1" /><circle cx="43" cy="27" r="1.1" />
-                        <circle cx="68" cy="23" r="1.1" /><circle cx="81" cy="34" r="1.1" />
-                        <circle cx="31" cy="63" r="1.1" /><circle cx="56" cy="60" r="1.1" />
+                      <svg aria-hidden="true" viewBox="0 0 100 100" className="absolute inset-0 z-20 h-full w-full fill-none">
+                        <motion.path
+                          d="M8 47 20 35 31 43 43 27 55 38 68 23 81 34 94 24"
+                          stroke="rgb(165 243 252 / 0.95)"
+                          strokeWidth="1.2"
+                          strokeDasharray="2 13"
+                          vectorEffect="non-scaling-stroke"
+                          initial={{ strokeDashoffset: 0 }}
+                          animate={{ strokeDashoffset: [0, -72] }}
+                          transition={{ duration: 3.2, repeat: Infinity, ease: 'linear' }}
+                        />
                       </svg>
-                      {!shouldReduceMotion && (
-                        <>
-                          <svg aria-hidden="true" viewBox="0 0 100 100" className="absolute inset-0 z-20 h-full w-full fill-none">
-                            <motion.path
-                              d="M8 47 20 35 31 43 43 27 55 38 68 23 81 34 94 24"
-                              stroke="rgb(165 243 252 / 0.95)"
-                              strokeWidth="1.2"
-                              strokeDasharray="2 13"
-                              vectorEffect="non-scaling-stroke"
-                              initial={{ strokeDashoffset: 0 }}
-                              animate={{ strokeDashoffset: [0, -72] }}
-                              transition={{ duration: 3.2, repeat: Infinity, ease: 'linear' }}
-                            />
-                          </svg>
-                          <div aria-hidden="true" className="absolute left-[62%] top-[47%] z-20 aspect-square w-[28%]">
-                            <motion.div
-                              animate={{ scale: [0.72, 1.45], opacity: [0.75, 0] }}
-                              transition={{ duration: 2.4, repeat: Infinity, ease: 'easeOut' }}
-                              className="absolute inset-0 rounded-full border border-cyan-100 shadow-[0_0_18px_rgba(103,232,249,0.65)]"
-                            />
-                            <motion.div
-                              animate={{ rotate: 360 }}
-                              transition={{ duration: 9, repeat: Infinity, ease: 'linear' }}
-                              className="absolute inset-[8%] rounded-full border border-dashed border-sky-100/90"
-                            />
-                          </div>
-                          <motion.div
-                            aria-hidden="true"
-                            initial={{ y: '-120%' }}
-                            animate={{ y: '420%' }}
-                            transition={{ duration: 3.4, repeat: Infinity, repeatDelay: 0.5, ease: 'linear' }}
-                            className="absolute inset-x-0 top-0 z-20 h-1/3 bg-gradient-to-b from-transparent via-cyan-100/35 to-transparent"
-                          />
-                        </>
-                      )}
+                      <div aria-hidden="true" className="absolute left-[62%] top-[47%] z-20 aspect-square w-[28%]">
+                        <motion.div
+                          animate={{ scale: [0.72, 1.45], opacity: [0.75, 0] }}
+                          transition={{ duration: 2.4, repeat: Infinity, ease: 'easeOut' }}
+                          className="absolute inset-0 rounded-full border border-cyan-100 shadow-[0_0_18px_rgba(103,232,249,0.65)]"
+                        />
+                        <motion.div
+                          animate={{ rotate: 360 }}
+                          transition={{ duration: 9, repeat: Infinity, ease: 'linear' }}
+                          className="absolute inset-[8%] rounded-full border border-dashed border-sky-100/90"
+                        />
+                      </div>
+                      <motion.div
+                        aria-hidden="true"
+                        initial={{ y: '-120%' }}
+                        animate={{ y: '420%' }}
+                        transition={{ duration: 3.4, repeat: Infinity, repeatDelay: 0.5, ease: 'linear' }}
+                        className="absolute inset-x-0 top-0 z-20 h-1/3 bg-gradient-to-b from-transparent via-cyan-100/35 to-transparent"
+                      />
                     </>
                   )}
 
