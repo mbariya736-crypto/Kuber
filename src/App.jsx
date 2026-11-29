@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 
@@ -21,6 +21,7 @@ export default function App() {
   const location = useLocation();
   // Splash screen shown on every fresh load / reload of the website (no sessionStorage or localStorage)
   const [showSplash, setShowSplash] = useState(true);
+  const finishSplash = useCallback(() => setShowSplash(false), []);
 
   // Identify service detail or project detail pages to hide the main navbar and provide a focused full-screen experience
   const normalizedPath = location.pathname.replace(/\/+$/, '');
@@ -52,7 +53,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F4F8FD] text-[#082B59] flex flex-col font-sans selection:bg-[#0866E8] selection:text-white relative overflow-x-hidden">
+    <div className="min-h-screen bg-[#F6F8FC] text-[#082B59] flex flex-col font-sans selection:bg-[#0866E8] selection:text-white relative overflow-x-hidden">
       {/* Global Theme-Matched Futuristic Digital Particle Wave */}
       <GlobalParticleBackground />
 
@@ -60,7 +61,7 @@ export default function App() {
       <AnimatePresence>
         {showSplash && (
           <SplashScreen 
-            onFinish={() => setShowSplash(false)} 
+            onFinish={finishSplash}
             duration={2000} 
           />
         )}

@@ -12,6 +12,95 @@ import PracticeExperience from './PracticeExperience';
 /* ========================================================================= */
 /* SERVICE CARD COMPONENT (Clean, Focused, Human-Designed)                    */
 /* ========================================================================= */
+function ServiceCardArtwork({ service, shouldReduceMotion }) {
+  const isAi = service.id === 'ai-services';
+  const isCyber = service.id === 'cyber-security';
+
+  return (
+    <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-stone-100 border border-stone-200 mb-5">
+      <img
+        src={service.image}
+        alt={service.name}
+        className="w-full h-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-[1.03]"
+      />
+
+      {isAi && (
+        <>
+          <svg aria-hidden="true" viewBox="0 0 100 100" className="absolute inset-0 h-full w-full fill-none stroke-cyan-100/75">
+            <path d="M12 30 31 43 48 27 67 44 86 31M16 73 35 58 54 75 73 57 88 72" strokeDasharray="2 4" />
+            <circle cx="12" cy="30" r="2" /><circle cx="31" cy="43" r="2" /><circle cx="48" cy="27" r="2" />
+            <circle cx="67" cy="44" r="2" /><circle cx="86" cy="31" r="2" /><circle cx="54" cy="75" r="2" />
+          </svg>
+          {!shouldReduceMotion && (
+            <motion.div
+              aria-hidden="true"
+              initial={{ x: '-120%' }}
+              animate={{ x: '380%' }}
+              transition={{ duration: 4, repeat: Infinity, repeatDelay: 0.8, ease: 'linear' }}
+              className="absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-transparent via-cyan-200/45 to-transparent"
+            />
+          )}
+        </>
+      )}
+
+      {isCyber && (
+        <>
+          <svg aria-hidden="true" viewBox="0 0 100 100" className="absolute right-[5%] top-[10%] h-[80%] w-[42%] fill-none stroke-emerald-100/90">
+            <circle cx="50" cy="50" r="28" strokeDasharray="3 5" />
+            <circle cx="50" cy="50" r="43" strokeDasharray="12 7" />
+            <path d="M5 50h20m50 0h20M50 5v20m0 50v20" />
+          </svg>
+          {!shouldReduceMotion && (
+            <>
+              <motion.div
+                aria-hidden="true"
+                animate={{ rotate: 360 }}
+                transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
+                className="absolute right-[8%] top-[14%] h-[72%] aspect-square rounded-full border border-dashed border-emerald-100/80"
+              />
+              <motion.div
+                aria-hidden="true"
+                initial={{ y: '-120%' }}
+                animate={{ y: '420%' }}
+                transition={{ duration: 2.8, repeat: Infinity, repeatDelay: 0.5, ease: 'linear' }}
+                className="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-transparent via-emerald-200/45 to-transparent"
+              />
+            </>
+          )}
+        </>
+      )}
+
+      {!isAi && !isCyber && (
+        <>
+          <div aria-hidden="true" className="absolute inset-4 rounded-lg border border-white/45" />
+          <div aria-hidden="true" className="absolute inset-0 grid place-items-center">
+            <div className="relative aspect-square h-[42%] rounded-full border border-white/70">
+              <div className="absolute inset-2 rounded-full border border-amber-100/90" />
+              {!shouldReduceMotion && (
+                <motion.div
+                  aria-hidden="true"
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 12, repeat: Infinity, ease: 'linear' }}
+                  className="absolute -inset-[12%] rounded-full border border-dashed border-amber-100/90"
+                />
+              )}
+            </div>
+          </div>
+          {!shouldReduceMotion && (
+            <motion.div
+              aria-hidden="true"
+              initial={{ x: '-140%' }}
+              animate={{ x: '340%' }}
+              transition={{ duration: 3.6, repeat: Infinity, repeatDelay: 0.7, ease: 'easeInOut' }}
+              className="absolute inset-y-0 left-0 w-1/3 skew-x-[-18deg] bg-gradient-to-r from-transparent via-amber-100/55 to-transparent"
+            />
+          )}
+        </>
+      )}
+    </div>
+  );
+}
+
 function ServiceCard({ service, index }) {
   const shouldReduceMotion = useReducedMotion();
   const Icon = service.icon;
@@ -33,13 +122,7 @@ function ServiceCard({ service, index }) {
     >
       <div>
         {/* Service Visual */}
-        <div className="relative aspect-[16/10] w-full rounded-xl overflow-hidden bg-stone-100 border border-stone-200 mb-5">
-          <img
-            src={service.image}
-            alt={service.name}
-            className="w-full h-full object-cover object-center transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-[1.03]"
-          />
-        </div>
+        <ServiceCardArtwork service={service} shouldReduceMotion={shouldReduceMotion} />
 
         {/* Service Icon & Exact Service Name */}
         <div className="flex items-center gap-3">

@@ -39,8 +39,11 @@ import RealEstateShowcase from './RealEstateShowcase';
 /* 1. SUBJECT-BASED BACKGROUND: Business Automation (Attached AI Poster Visual) */
 /* ========================================================================= */
 function AIServicesBackground({ activeOption = 'ai-services' }) {
+  const shouldReduceMotion = useReducedMotion();
+  const isAiService = activeOption === 'ai-services';
   const isTravel = activeOption === 'tours-travels';
   const isRealEstate = activeOption === 'real-estate';
+  const beamColor = isTravel ? 'via-teal-400/40' : isRealEstate ? 'via-blue-400/40' : 'via-cyan-400/40';
 
   const glowConfig = isTravel
     ? {
@@ -117,19 +120,89 @@ function AIServicesBackground({ activeOption = 'ai-services' }) {
         }}
       />
 
+      {isAiService && (
+        <>
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 100 100"
+            preserveAspectRatio="none"
+            className="absolute inset-0 h-full w-full fill-none stroke-blue-500/35"
+          >
+            <path d="M0 24 11 30 18 24 27 33 37 28M100 28 91 34 82 25 72 35 62 29M0 78 12 70 21 78 30 68 42 74M100 77 88 71 78 79 67 69 57 75" strokeDasharray="1.5 2.5" vectorEffect="non-scaling-stroke" />
+            <circle cx="11" cy="30" r="0.8" />
+            <circle cx="27" cy="33" r="0.8" />
+            <circle cx="82" cy="25" r="0.8" />
+            <circle cx="72" cy="35" r="0.8" />
+            <circle cx="21" cy="78" r="0.8" />
+            <circle cx="88" cy="71" r="0.8" />
+          </svg>
+
+          <motion.svg
+            aria-hidden="true"
+            viewBox="0 0 200 200"
+            animate={shouldReduceMotion ? {} : { rotate: 360 }}
+            transition={{ duration: 28, repeat: Infinity, ease: 'linear' }}
+            className="absolute -right-[18vw] top-[14vh] aspect-square w-[min(68vw,740px)] fill-none stroke-blue-600/35"
+          >
+            <path d="M28 100 54 54 100 34 146 54 172 100 146 146 100 166 54 146 28 100ZM54 54 100 100 146 54M54 146 100 100 146 146M28 100h144M100 34v132" strokeDasharray="2 4" />
+            <circle cx="28" cy="100" r="5" />
+            <circle cx="54" cy="54" r="5" />
+            <circle cx="100" cy="34" r="5" />
+            <circle cx="146" cy="54" r="5" />
+            <circle cx="172" cy="100" r="5" />
+            <circle cx="146" cy="146" r="5" />
+            <circle cx="100" cy="166" r="5" />
+            <circle cx="54" cy="146" r="5" />
+            {!shouldReduceMotion && (
+              <motion.path
+                d="M28 100 54 54 100 34 146 54 172 100"
+                fill="none"
+                stroke="rgb(56 189 248 / 0.8)"
+                strokeWidth="2"
+                strokeDasharray="3 12"
+                initial={{ strokeDashoffset: 0 }}
+                animate={{ strokeDashoffset: [0, -60] }}
+                transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
+              />
+            )}
+          </motion.svg>
+
+        </>
+      )}
+
+      {!shouldReduceMotion && (
+        <motion.div
+          aria-hidden="true"
+          initial={{ x: '0vw', opacity: 0.45 }}
+          animate={{ x: '110vw', opacity: [0.45, 0.85, 0.45] }}
+          transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut' }}
+          className={`absolute left-0 top-0 h-full w-[48vw] bg-gradient-to-r from-transparent ${beamColor} to-transparent blur-3xl`}
+        />
+      )}
+
       {/* Specialty Background Visual Motifs */}
       {isTravel && (
         <motion.div
-          initial={{ opacity: 0, rotate: -15, scale: 0.9 }}
-          animate={{ opacity: 0.14, rotate: 8, scale: 1 }}
+          initial={false}
+          animate={shouldReduceMotion
+            ? { opacity: 0.22, rotate: 0, scale: 1 }
+            : { opacity: [0.22, 0.42, 0.22], rotate: [0, 28, 0], scale: [0.9, 1.1, 0.9] }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.8, ease: 'easeOut' }}
+          transition={{ duration: 5.5, repeat: shouldReduceMotion ? 0 : Infinity, ease: 'easeInOut' }}
           className="absolute right-[-40px] top-[18%] w-[420px] h-[420px] pointer-events-none"
         >
           <svg viewBox="0 0 200 200" className="w-full h-full stroke-teal-600 fill-none" strokeWidth="1.2">
             <circle cx="100" cy="100" r="85" strokeDasharray="4 6" opacity="0.6" />
             <circle cx="100" cy="100" r="60" opacity="0.4" />
-            <path d="M20 100 Q100 25 180 100" strokeDasharray="6 4" strokeWidth="2" stroke="currentColor" />
+            <motion.path
+              d="M20 100 Q100 25 180 100"
+              strokeDasharray="6 4"
+              strokeWidth="2"
+              stroke="currentColor"
+              initial={{ strokeDashoffset: 0 }}
+              animate={shouldReduceMotion ? {} : { strokeDashoffset: [0, -40] }}
+              transition={{ duration: 4, repeat: Infinity, ease: 'linear' }}
+            />
             <path d="M35 145 Q100 65 165 145" strokeDasharray="4 4" opacity="0.5" />
           </svg>
         </motion.div>
@@ -137,14 +210,26 @@ function AIServicesBackground({ activeOption = 'ai-services' }) {
 
       {isRealEstate && (
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 0.12, scale: 1 }}
+          initial={false}
+          animate={shouldReduceMotion
+            ? { opacity: 0.2, scale: 1 }
+            : { opacity: [0.2, 0.4, 0.2], scale: [0.9, 1.1, 0.9] }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.8, ease: 'easeOut' }}
+          transition={{ duration: 6, repeat: shouldReduceMotion ? 0 : Infinity, ease: 'easeInOut' }}
           className="absolute left-[-30px] top-[20%] w-[440px] h-[440px] pointer-events-none"
         >
           <svg viewBox="0 0 200 200" className="w-full h-full stroke-blue-600 fill-none" strokeWidth="1">
-            <rect x="30" y="30" width="140" height="140" strokeDasharray="4 4" opacity="0.5" />
+            <motion.rect
+              x="30"
+              y="30"
+              width="140"
+              height="140"
+              strokeDasharray="4 4"
+              opacity="0.7"
+              initial={{ strokeDashoffset: 0 }}
+              animate={shouldReduceMotion ? {} : { strokeDashoffset: [0, -32] }}
+              transition={{ duration: 5, repeat: Infinity, ease: 'linear' }}
+            />
             <line x1="30" y1="90" x2="170" y2="90" strokeDasharray="2 4" />
             <line x1="100" y1="30" x2="100" y2="170" strokeDasharray="2 4" />
             <polygon points="30,30 100,5 170,30" opacity="0.6" />
@@ -159,6 +244,8 @@ function AIServicesBackground({ activeOption = 'ai-services' }) {
 /* 2. SUBJECT-BASED BACKGROUND: Cyber Security (Attached Cyber Poster Visual) */
 /* ========================================================================= */
 function CyberSecurityBackground() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <div className="fixed inset-0 overflow-hidden pointer-events-none z-0 select-none">
       {/* Protective Emerald & Teal Ambient Glow Rings */}
@@ -188,6 +275,37 @@ function CyberSecurityBackground() {
           backgroundSize: '40px 40px'
         }}
       />
+
+      <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full fill-none stroke-emerald-500/20">
+        <path d="M0 24h18l8 8h14m60 38H82l-8-8H60M10 100V78l9-9V54m72-54v20l-8 8v14" strokeDasharray="2 2" vectorEffect="non-scaling-stroke" />
+        <circle cx="18" cy="24" r="1.2" fill="currentColor" />
+        <circle cx="82" cy="70" r="1.2" fill="currentColor" />
+        <circle cx="19" cy="69" r="1.2" fill="currentColor" />
+      </svg>
+
+      {!shouldReduceMotion && (
+        <>
+          <motion.div
+            aria-hidden="true"
+            initial={{ y: '-35vh', opacity: 0 }}
+            animate={{ y: '110vh', opacity: [0, 0.85, 0] }}
+            transition={{ duration: 6.5, repeat: Infinity, ease: 'linear' }}
+            className="absolute inset-x-0 top-0 h-[30vh] bg-gradient-to-b from-transparent via-emerald-300/20 to-transparent"
+          />
+          <motion.svg
+            aria-hidden="true"
+            viewBox="0 0 200 200"
+            animate={{ rotate: 360 }}
+            transition={{ duration: 80, repeat: Infinity, ease: 'linear' }}
+            className="absolute -right-[18vw] top-[12vh] aspect-square w-[min(70vw,760px)] fill-none stroke-emerald-600/20"
+          >
+            <circle cx="100" cy="100" r="92" strokeDasharray="2 5" />
+            <circle cx="100" cy="100" r="72" strokeDasharray="18 8" />
+            <circle cx="100" cy="100" r="48" />
+            <path d="M8 100h184M100 8v184" strokeDasharray="3 7" />
+          </motion.svg>
+        </>
+      )}
     </div>
   );
 }
@@ -196,6 +314,8 @@ function CyberSecurityBackground() {
 /* 3. SUBJECT-BASED BACKGROUND: Film Production (Attached Studio Poster Visual)*/
 /* ========================================================================= */
 function AIFilmStudioBackground() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <div className="fixed inset-0 overflow-hidden pointer-events-none z-0 select-none">
       {/* Warm Ambient Studio Spotlight Accents */}
@@ -224,6 +344,150 @@ function AIFilmStudioBackground() {
           backgroundSize: '48px 48px'
         }}
       />
+
+      <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full fill-none stroke-amber-500/15">
+        <path d="M0 16h18v12h14v10h12m56 48H82V74H68V62H54M12 100V82h12V68h12V54" strokeDasharray="3 3" vectorEffect="non-scaling-stroke" />
+        <circle cx="18" cy="16" r="1.4" fill="currentColor" />
+        <circle cx="82" cy="86" r="1.4" fill="currentColor" />
+      </svg>
+
+      {!shouldReduceMotion && (
+        <>
+          <motion.div
+            aria-hidden="true"
+            initial={{ x: '-45vw', opacity: 0 }}
+            animate={{ x: '145vw', opacity: [0, 0.8, 0] }}
+            transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute -left-[35vw] top-[10vh] h-[80vh] w-[42vw] rotate-[18deg] bg-gradient-to-r from-transparent via-amber-200/20 to-transparent blur-3xl"
+          />
+          <motion.svg
+            aria-hidden="true"
+            viewBox="0 0 200 200"
+            animate={{ rotate: -360 }}
+            transition={{ duration: 100, repeat: Infinity, ease: 'linear' }}
+            className="absolute -bottom-[22vh] -right-[12vw] aspect-square w-[min(68vw,700px)] fill-none stroke-amber-500/20"
+          >
+            <circle cx="100" cy="100" r="92" strokeWidth="2" />
+            <circle cx="100" cy="100" r="70" strokeDasharray="18 9" />
+            <circle cx="100" cy="100" r="34" />
+            <circle cx="100" cy="48" r="13" />
+            <circle cx="145" cy="74" r="13" />
+            <circle cx="145" cy="126" r="13" />
+            <circle cx="100" cy="152" r="13" />
+            <circle cx="55" cy="126" r="13" />
+            <circle cx="55" cy="74" r="13" />
+          </motion.svg>
+        </>
+      )}
+    </div>
+  );
+}
+
+function AnimatedServiceVisual({ variant, src, alt }) {
+  const shouldReduceMotion = useReducedMotion();
+  const isFilm = variant === 'film';
+
+  return (
+    <div className="relative aspect-video w-full overflow-hidden rounded-[24px] border border-slate-200/80 bg-slate-950 shadow-xl shadow-blue-900/10">
+      <motion.img
+        src={src}
+        alt={alt}
+        initial={false}
+        animate={shouldReduceMotion ? { scale: 1.03 } : { scale: [1.03, 1.09, 1.03] }}
+        transition={{ duration: isFilm ? 12 : 9, repeat: shouldReduceMotion ? 0 : Infinity, ease: 'easeInOut' }}
+        className="h-full w-full object-cover"
+      />
+      <div
+        aria-hidden="true"
+        className={`absolute inset-0 ${
+          isFilm
+            ? 'bg-gradient-to-tr from-slate-950/45 via-transparent to-amber-300/10'
+            : 'bg-gradient-to-tr from-emerald-950/35 via-transparent to-blue-950/20'
+        }`}
+      />
+
+      {isFilm ? (
+        <>
+          <div aria-hidden="true" className="absolute inset-5 rounded-xl border border-white/25 sm:inset-7" />
+          <div aria-hidden="true" className="absolute inset-0 grid place-items-center">
+            <div className="relative aspect-square h-[42%] rounded-full border border-white/70 shadow-[0_0_24px_rgba(255,255,255,0.3)]">
+              <div className="absolute inset-2 rounded-full border border-amber-200/90" />
+              {!shouldReduceMotion && (
+                <motion.div
+                  aria-hidden="true"
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 16, repeat: Infinity, ease: 'linear' }}
+                  className="absolute -inset-[12%] rounded-full border border-dashed border-amber-100/90"
+                />
+              )}
+            </div>
+          </div>
+          {!shouldReduceMotion && (
+            <>
+              <motion.div
+                aria-hidden="true"
+                initial={{ x: '-140%' }}
+                animate={{ x: '340%' }}
+                transition={{ duration: 3.2, repeat: Infinity, repeatDelay: 0.6, ease: 'easeInOut' }}
+                className="absolute inset-y-0 w-1/3 skew-x-[-18deg] bg-gradient-to-r from-transparent via-amber-100/65 to-transparent"
+              />
+              <motion.div
+                aria-hidden="true"
+                initial={{ scaleX: 0.08 }}
+                animate={{ scaleX: [0.08, 1, 0.08] }}
+                transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
+                className="absolute bottom-[13%] left-[18%] right-[18%] h-1 origin-left rounded-full bg-white/50"
+              >
+                <motion.div
+                  aria-hidden="true"
+                  animate={{ x: ['0%', '100%'] }}
+                  transition={{ duration: 3.4, repeat: Infinity, ease: 'linear' }}
+                  className="absolute -top-1.5 h-4 w-1 rounded-full bg-amber-200 shadow-[0_0_12px_rgba(253,230,138,0.95)]"
+                />
+              </motion.div>
+            </>
+          )}
+        </>
+      ) : (
+        <>
+          <div aria-hidden="true" className="absolute inset-y-0 left-[60%] flex w-[34%] items-center">
+            <div className="relative aspect-square w-full">
+              <div className="absolute inset-0 rounded-full border border-emerald-200/70" />
+              {!shouldReduceMotion && (
+                <>
+                  <motion.div
+                    aria-hidden="true"
+                    initial={{ scale: 0.72, opacity: 0.8 }}
+                    animate={{ scale: 1.55, opacity: 0 }}
+                    transition={{ duration: 2.2, repeat: Infinity, ease: 'easeOut' }}
+                    className="absolute inset-0 rounded-full border-2 border-emerald-200 shadow-[0_0_22px_rgba(110,231,183,0.75)]"
+                  />
+                  <motion.div
+                    aria-hidden="true"
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 10, repeat: Infinity, ease: 'linear' }}
+                    className="absolute inset-0 rounded-full border-2 border-dashed border-cyan-100/90"
+                  />
+                </>
+              )}
+              <svg aria-hidden="true" viewBox="0 0 100 100" className="absolute inset-0 h-full w-full fill-none stroke-emerald-100/70">
+                <circle cx="50" cy="50" r="36" strokeDasharray="3 6" />
+                <circle cx="50" cy="50" r="47" strokeDasharray="8 6" />
+                <path d="M5 50h14m62 0h14M50 5v14m0 62v14" strokeLinecap="round" />
+              </svg>
+            </div>
+          </div>
+          {!shouldReduceMotion && (
+            <motion.div
+              aria-hidden="true"
+              initial={{ y: '-120%' }}
+              animate={{ y: '420%' }}
+              transition={{ duration: 2.6, repeat: Infinity, repeatDelay: 0.4, ease: 'linear' }}
+              className="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-transparent via-emerald-200/65 to-transparent"
+            />
+          )}
+        </>
+      )}
     </div>
   );
 }
@@ -449,6 +713,52 @@ export function AIServicesExperience({ onOpenContact }) {
                     />
                   </AnimatePresence>
 
+                  {selectedIndustryOption === 'ai-services' && (
+                    <>
+                      <svg aria-hidden="true" viewBox="0 0 100 100" className="absolute inset-0 z-20 h-full w-full fill-none stroke-cyan-100/70">
+                        <path d="M8 47 20 35 31 43 43 27 55 38 68 23 81 34 94 24M7 64 19 54 31 63 43 51 56 60 68 47 81 56 94 45" strokeDasharray="1.5 3" />
+                        <circle cx="20" cy="35" r="1.1" /><circle cx="43" cy="27" r="1.1" />
+                        <circle cx="68" cy="23" r="1.1" /><circle cx="81" cy="34" r="1.1" />
+                        <circle cx="31" cy="63" r="1.1" /><circle cx="56" cy="60" r="1.1" />
+                      </svg>
+                      {!shouldReduceMotion && (
+                        <>
+                          <svg aria-hidden="true" viewBox="0 0 100 100" className="absolute inset-0 z-20 h-full w-full fill-none">
+                            <motion.path
+                              d="M8 47 20 35 31 43 43 27 55 38 68 23 81 34 94 24"
+                              stroke="rgb(165 243 252 / 0.95)"
+                              strokeWidth="1.2"
+                              strokeDasharray="2 13"
+                              vectorEffect="non-scaling-stroke"
+                              initial={{ strokeDashoffset: 0 }}
+                              animate={{ strokeDashoffset: [0, -72] }}
+                              transition={{ duration: 3.2, repeat: Infinity, ease: 'linear' }}
+                            />
+                          </svg>
+                          <div aria-hidden="true" className="absolute left-[62%] top-[47%] z-20 aspect-square w-[28%]">
+                            <motion.div
+                              animate={{ scale: [0.72, 1.45], opacity: [0.75, 0] }}
+                              transition={{ duration: 2.4, repeat: Infinity, ease: 'easeOut' }}
+                              className="absolute inset-0 rounded-full border border-cyan-100 shadow-[0_0_18px_rgba(103,232,249,0.65)]"
+                            />
+                            <motion.div
+                              animate={{ rotate: 360 }}
+                              transition={{ duration: 9, repeat: Infinity, ease: 'linear' }}
+                              className="absolute inset-[8%] rounded-full border border-dashed border-sky-100/90"
+                            />
+                          </div>
+                          <motion.div
+                            aria-hidden="true"
+                            initial={{ y: '-120%' }}
+                            animate={{ y: '420%' }}
+                            transition={{ duration: 3.4, repeat: Infinity, repeatDelay: 0.5, ease: 'linear' }}
+                            className="absolute inset-x-0 top-0 z-20 h-1/3 bg-gradient-to-b from-transparent via-cyan-100/35 to-transparent"
+                          />
+                        </>
+                      )}
+                    </>
+                  )}
+
                   {/* Gentle Natural Highlight Sheen */}
                   {!isTouchDevice && !shouldReduceMotion && (
                     <motion.div
@@ -479,12 +789,6 @@ export function AIServicesExperience({ onOpenContact }) {
                     transition={{ duration: 0.2, ease: "easeOut" }}
                     className="flex flex-col"
                   >
-                    <div className="flex items-center gap-2 mb-3">
-                      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-[#0866E8] border border-blue-200/80">
-                        AI & Business Automation
-                      </span>
-                    </div>
-
                     <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#082B59] mb-3 leading-snug">
                       Practical Workflow Solutions Built for Real Businesses
                     </h2>
@@ -526,12 +830,6 @@ export function AIServicesExperience({ onOpenContact }) {
                     transition={{ duration: 0.2, ease: "easeOut" }}
                     className="flex flex-col"
                   >
-                    <div className="flex items-center gap-2 mb-3">
-                      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-200/80">
-                        Travel & Tourism
-                      </span>
-                    </div>
-
                     <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#082B59] mb-3 leading-snug">
                       Tours & Travels Enquiry Management
                     </h2>
@@ -573,12 +871,6 @@ export function AIServicesExperience({ onOpenContact }) {
                     transition={{ duration: 0.2, ease: "easeOut" }}
                     className="flex flex-col"
                   >
-                    <div className="flex items-center gap-2 mb-3">
-                      <span className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200/80">
-                        Real Estate & Housing
-                      </span>
-                    </div>
-
                     <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#082B59] mb-3 leading-snug">
                       Real Estate Lead Management
                     </h2>
@@ -648,9 +940,6 @@ export function AIServicesExperience({ onOpenContact }) {
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#082B59] tracking-tight mb-2 sm:mb-3">
                 AI Services
               </h2>
-              <p className="text-sm sm:text-base lg:text-lg text-slate-600 font-normal leading-relaxed">
-                Smart assistants, autonomous agents and automation that save time and grow your business.
-              </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 text-left items-stretch">
@@ -724,14 +1013,22 @@ export function CyberSecurityExperience({ onOpenContact }) {
     <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-12 sm:pb-16 text-[#082B59]">
       <CyberSecurityBackground />
 
-      {/* Hero Header matching user reference */}
-      <div className="text-left max-w-4xl mb-10 sm:mb-14 relative z-10">
-        <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-[#082B59] tracking-tight leading-[1.15] mb-3">
-          Cyber Security Services
-        </h1>
-        <p className="text-sm sm:text-base lg:text-lg text-slate-600 font-normal leading-relaxed">
-          Testing and hardening of your applications and APIs so attackers find nothing easy to exploit.
-        </p>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center mb-10 sm:mb-14 relative z-10">
+        <div className="lg:col-span-6 max-w-4xl">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-[#082B59] tracking-tight leading-[1.15] mb-3">
+            Cyber Security Services
+          </h1>
+          <p className="text-sm sm:text-base lg:text-lg text-slate-600 font-normal leading-relaxed">
+            Testing and hardening of your applications and APIs so attackers find nothing easy to exploit.
+          </p>
+        </div>
+        <div className="lg:col-span-6">
+          <AnimatedServiceVisual
+            variant="security"
+            src="/assets/cybersecurity-2023-social_uvx3rt.png"
+            alt="Cyber Security Services artwork"
+          />
+        </div>
       </div>
 
       {/* 3 Core Security Solution Cards (Exact topics from reference image) */}
@@ -814,14 +1111,22 @@ export function AIFilmStudioExperience({ onOpenContact }) {
     <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-12 sm:pb-16 text-[#082B59]">
       <AIFilmStudioBackground />
 
-      {/* Hero Header matching user reference */}
-      <div className="text-left max-w-4xl mb-10 sm:mb-14 relative z-10">
-        <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-[#082B59] tracking-tight leading-[1.15] mb-3">
-          AI Film Services
-        </h1>
-        <p className="text-sm sm:text-base lg:text-lg text-slate-600 font-normal leading-relaxed">
-          AI-powered films, reels, ads, brand videos and animation, from script to final edit.
-        </p>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center mb-10 sm:mb-14 relative z-10">
+        <div className="lg:col-span-6 max-w-4xl">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-[#082B59] tracking-tight leading-[1.15] mb-3">
+            AI Film Services
+          </h1>
+          <p className="text-sm sm:text-base lg:text-lg text-slate-600 font-normal leading-relaxed">
+            AI-powered films, reels, ads, brand videos and animation, from script to final edit.
+          </p>
+        </div>
+        <div className="lg:col-span-6">
+          <AnimatedServiceVisual
+            variant="film"
+            src="/assets/ai-film-studio-hero.webp"
+            alt="AI film production studio"
+          />
+        </div>
       </div>
 
       {/* 10 Core Film Solution Cards (Exact topics from reference image) */}

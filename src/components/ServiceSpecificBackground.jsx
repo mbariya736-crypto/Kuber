@@ -48,20 +48,20 @@ export default function ServiceSpecificBackground({ serviceId = 'ai-services', c
     // =========================================================================
     // 1. AI SERVICES: Neural Network Synapses & Flowing Data Pulses
     // =========================================================================
-    const neuralNodeCount = isMobile ? 38 : 68;
+    const neuralNodeCount = isMobile ? 56 : 84;
     const neuralNodes = [];
     for (let i = 0; i < neuralNodeCount; i++) {
       const isSynapseHub = i % 6 === 0;
       neuralNodes.push({
         x: Math.random(),
         y: Math.random(),
-        baseRadius: isSynapseHub ? 3.4 : 1.8 + Math.random() * 1.2,
+        baseRadius: isSynapseHub ? 4 : 2.2 + Math.random() * 1.4,
         isHub: isSynapseHub,
         vx: (Math.random() - 0.5) * 0.22,
         vy: 0.12 + Math.random() * 0.22,
         pulseOffset: Math.random() * Math.PI * 2,
         pulseSpeed: 1.2 + Math.random() * 1.4,
-        alpha: isSynapseHub ? 0.55 : 0.32 + Math.random() * 0.22,
+        alpha: isSynapseHub ? 0.68 : 0.4 + Math.random() * 0.24,
         color: i % 3 === 0 ? '#0866E8' : (i % 3 === 1 ? '#00B9E8' : '#38BDF8')
       });
     }
@@ -76,7 +76,7 @@ export default function ServiceSpecificBackground({ serviceId = 'ai-services', c
         frequency: 0.0016 + s * 0.0004,
         speed: 0.008 + s * 0.003,
         phase: (s * Math.PI) / 2,
-        color: s % 2 === 0 ? 'rgba(8, 102, 232, 0.10)' : 'rgba(0, 185, 232, 0.12)'
+        color: s % 2 === 0 ? 'rgba(8, 102, 232, 0.16)' : 'rgba(0, 185, 232, 0.19)'
       });
     }
 
@@ -242,7 +242,7 @@ export default function ServiceSpecificBackground({ serviceId = 'ai-services', c
 
         // C. Synaptic connection threads
         const maxDist = isMobile ? 85 : 125;
-        ctx.lineWidth = 0.75;
+        ctx.lineWidth = 0.9;
         for (let i = 0; i < coords.length; i++) {
           const p1 = coords[i];
           let connections = 0;
@@ -254,7 +254,7 @@ export default function ServiceSpecificBackground({ serviceId = 'ai-services', c
 
             if (dist < maxDist) {
               connections++;
-              const lineAlpha = (1 - dist / maxDist) * 0.18;
+              const lineAlpha = (1 - dist / maxDist) * 0.28;
               ctx.strokeStyle = `rgba(8, 102, 232, ${lineAlpha})`;
               ctx.beginPath();
               ctx.moveTo(p1.x, p1.y);
@@ -267,7 +267,7 @@ export default function ServiceSpecificBackground({ serviceId = 'ai-services', c
               const pulseY = p1.y + (p2.y - p1.y) * pulseT;
               ctx.fillStyle = `rgba(0, 185, 232, ${lineAlpha * 1.5})`;
               ctx.beginPath();
-              ctx.arc(pulseX, pulseY, 1.2, 0, Math.PI * 2);
+              ctx.arc(pulseX, pulseY, 1.5, 0, Math.PI * 2);
               ctx.fill();
             }
           }
@@ -280,8 +280,8 @@ export default function ServiceSpecificBackground({ serviceId = 'ai-services', c
             const pulse = (Math.sin(time * p.pulseSpeed + p.pulseOffset) + 1) * 0.5;
             const glowR = p.baseRadius * (2.2 + pulse * 1.2);
             const grad = ctx.createRadialGradient(x, y, 0, x, y, glowR);
-            grad.addColorStop(0, 'rgba(0, 185, 232, 0.22)');
-            grad.addColorStop(0.6, 'rgba(8, 102, 232, 0.06)');
+            grad.addColorStop(0, 'rgba(0, 185, 232, 0.32)');
+            grad.addColorStop(0.6, 'rgba(8, 102, 232, 0.10)');
             grad.addColorStop(1, 'transparent');
             ctx.fillStyle = grad;
             ctx.beginPath();

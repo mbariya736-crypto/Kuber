@@ -33,7 +33,6 @@ export default function AllerHumanSilhouette({ className = '' }) {
         if (disposed || !canvasRef.current) return;
 
         const meshData = parseMesh(buffer);
-
         // Always enable full fidelity point cloud & antialiasing on all viewports (desktop & mobile)
         controller = createSilhouette(THREE, canvasRef.current, meshData, {
           reduced: isReduced,

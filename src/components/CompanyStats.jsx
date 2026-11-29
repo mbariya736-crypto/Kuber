@@ -10,19 +10,19 @@ export default function CompanyStats({ className = "relative mt-2 xs:mt-4 sm:mt-
     {
       icon: Bot,
       title: 'AI Services',
-      description: 'Business process support and automation services.',
+      description: 'Smart assistants, autonomous agents and automation that save time and grow your business.',
       link: '/services/ai-services'
     },
     {
       icon: ShieldCheck,
-      title: 'Cyber Security',
-      description: 'Cybersecurity and awareness services.',
+      title: 'Cyber Security Services',
+      description: 'Testing and hardening of your applications and APIs so attackers find nothing easy to exploit.',
       link: '/services/cyber-security'
     },
     {
       icon: Film,
-      title: 'Film Production',
-      description: 'Commercial and awareness film production.',
+      title: 'AI Film Services',
+      description: 'AI-powered films, reels, ads, brand videos and animation, from script to final edit.',
       link: '/services/ai-films'
     }
   ];

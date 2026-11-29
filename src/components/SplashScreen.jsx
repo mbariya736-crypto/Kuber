@@ -14,16 +14,21 @@ export default function SplashScreen({ onFinish, duration = 2000 }) {
       document.body.style.overflow = originalOverflow || '';
       if (onFinish) onFinish();
     };
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible') finish();
+    };
 
     // Primary timer for auto-dismiss
     const timer = setTimeout(finish, duration);
 
     // Fallback safety timer to ensure it never gets stuck
     const safetyTimer = setTimeout(finish, duration + 1000);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
 
     return () => {
       clearTimeout(timer);
       clearTimeout(safetyTimer);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       document.body.style.overflow = originalOverflow || '';
     };
   }, [duration, onFinish]);

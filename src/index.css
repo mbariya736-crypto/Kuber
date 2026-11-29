@@ -2,36 +2,78 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: light;
+  --page-background: #f6f8fc;
+  --surface-border: rgba(148, 163, 184, 0.24);
+  --surface-shadow: 0 8px 24px rgba(8, 43, 89, 0.055);
+  --surface-shadow-hover: 0 16px 34px rgba(8, 43, 89, 0.1);
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     -webkit-text-size-adjust: 100%;
     overflow-x: hidden;
+    background: var(--page-background);
   }
 
   body {
-    background-color: #F4F8FD;
+    background-color: var(--page-background);
     color: #082B59;
     overflow-x: hidden;
     width: 100%;
     position: relative;
+    line-height: 1.55;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: rgba(8, 102, 232, 0.18);
+    color: #082B59;
+  }
+
+  :focus-visible {
+    outline: 3px solid rgba(8, 102, 232, 0.58);
+    outline-offset: 3px;
   }
 
   /* Prevent automatic iOS zoom on form inputs */
   input, select, textarea {
     font-size: 16px;
+    border-color: rgba(148, 163, 184, 0.42);
+    transition: border-color 160ms ease, box-shadow 160ms ease;
   }
+
+  input:focus, select:focus, textarea:focus {
+    border-color: #0866E8;
+    box-shadow: 0 0 0 3px rgba(8, 102, 232, 0.12);
+  }
+
   @media (min-width: 640px) {
     input, select, textarea {
       font-size: 0.875rem; /* 14px on sm and larger */
     }
+  }
+}
+
+[class~="rounded-2xl"][class~="bg-white"][class~="border"] {
+  border-color: var(--surface-border);
+  box-shadow: var(--surface-shadow);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+@media (hover: hover) {
+  [class~="rounded-2xl"][class~="bg-white"][class~="border"]:hover {
+    border-color: rgba(8, 102, 232, 0.28);
+    box-shadow: var(--surface-shadow-hover);
   }
 }
 
@@ -87,14 +129,15 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #F4F8FD;
+  background: #EEF2F7;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #0866E8;
-  border-radius: 4px;
+  background: #9AAFC8;
+  border: 2px solid #EEF2F7;
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #082B59;
+  background: #52739C;
 }
