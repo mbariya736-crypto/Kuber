@@ -1,12 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { 
-  Play, 
   Eye, 
   PhoneCall, 
-  Globe, 
   Maximize2,
-  Film,
   Mail
 } from 'lucide-react';
 
@@ -40,14 +37,6 @@ export default function CinematicScrollFilmShowcase({
 
           {/* Left Column: Information, Narrative, Safety Pillars & Actions */}
           <div className="lg:col-span-7 flex flex-col justify-between">
-            {/* Category Badge & Metadata */}
-            <div className="mb-3">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-50 border border-cyan-200/80 text-xs font-semibold text-cyan-800">
-                <Film className="w-3.5 h-3.5 text-cyan-600" />
-                <span>Public Awareness Initiative</span>
-              </div>
-            </div>
-
             {/* Project Title & Subtitle */}
             <div className="mb-4">
               <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#082B59] tracking-tight leading-[1.14] mb-1.5">
@@ -61,10 +50,10 @@ export default function CinematicScrollFilmShowcase({
             {/* Narrative Storytelling - Concise & Human-Crafted */}
             <div className="space-y-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
               <p>
-                <strong className="text-[#082B59] font-medium">Campaign Purpose:</strong> An educational film dramatizing real-world digital financial scams, showing how victims are targeted through deceptive UPI payment links, fraudulent QR codes, and impersonation calls.
+                An educational film dramatizing real-world digital financial scams, showing how victims are targeted through deceptive UPI payment links, fraudulent QR codes, and impersonation calls.
               </p>
               <p>
-                <strong className="text-[#082B59] font-medium">Practical Public Education:</strong> Essential safeguards for everyday users—never enter a UPI PIN to receive money, avoid third-party remote-access apps, and act within the critical first hour to freeze unauthorized transfers.
+                Essential safeguards for everyday users—never enter a UPI PIN to receive money, avoid third-party remote-access apps, and act within the critical first hour to freeze unauthorized transfers.
               </p>
             </div>
 
@@ -100,42 +89,32 @@ export default function CinematicScrollFilmShowcase({
 
             {/* Verified Direct Contact & Inquiries */}
             <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-slate-100 mb-6">
-              {/* Call Support */}
+              {/* Phone */}
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center shrink-0">
                   <PhoneCall className="w-4 h-4 text-emerald-600" />
                 </div>
-                <div>
-                  <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">
-                    Call Support
-                  </span>
-                  <a 
-                    href="tel:+917490923790" 
-                    className="text-xs sm:text-sm font-bold text-[#082B59] hover:text-emerald-600 transition-colors"
-                  >
-                    +91 7490923790
-                  </a>
-                </div>
+                <a 
+                  href="tel:+917490923790" 
+                  className="text-xs sm:text-sm font-bold text-[#082B59] hover:text-emerald-600 transition-colors"
+                >
+                  +91 7490923790
+                </a>
               </div>
 
               <div className="hidden sm:block h-6 w-px bg-slate-200" />
 
-              {/* Email Address */}
+              {/* Email */}
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-lg bg-blue-50 text-[#0866E8] border border-blue-200 flex items-center justify-center shrink-0">
                   <Mail className="w-4 h-4 text-[#0866E8]" />
                 </div>
-                <div>
-                  <span className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider block">
-                    Email Address
-                  </span>
-                  <a
-                    href="mailto:kuberaistechnologies@gmail.com"
-                    className="text-xs sm:text-sm font-bold text-[#0866E8] hover:underline transition-colors"
-                  >
-                    kuberaistechnologies@gmail.com
-                  </a>
-                </div>
+                <a
+                  href="mailto:kuberaistechnologies@gmail.com"
+                  className="text-xs sm:text-sm font-bold text-[#0866E8] hover:underline transition-colors"
+                >
+                  kuberaistechnologies@gmail.com
+                </a>
               </div>
             </div>
 
@@ -172,10 +151,6 @@ export default function CinematicScrollFilmShowcase({
                 </div>
               </div>
             </div>
-
-            <p className="text-center text-[11px] text-slate-400 mt-2">
-              Official Campaign Key Visual
-            </p>
           </div>
 
         </div>

@@ -179,17 +179,12 @@ export default function ProjectDetailPage() {
               <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center shrink-0">
                 <PhoneCall className="w-5 h-5 text-emerald-600" />
               </div>
-              <div>
-                <span className="text-[11px] font-semibold text-stone-500 uppercase tracking-wider block">
-                  Call Support
-                </span>
-                <a
-                  href="tel:+917490923790"
-                  className="text-base font-bold text-[#082B59] hover:text-emerald-600 transition-colors"
-                >
-                  +91 7490923790
-                </a>
-              </div>
+              <a
+                href="tel:+917490923790"
+                className="text-base font-bold text-[#082B59] hover:text-emerald-600 transition-colors"
+              >
+                +91 7490923790
+              </a>
             </div>
 
             <div className="hidden md:block h-8 w-px bg-stone-200" />
@@ -198,17 +193,12 @@ export default function ProjectDetailPage() {
               <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#0866E8] border border-blue-200 flex items-center justify-center shrink-0">
                 <Mail className="w-5 h-5 text-[#0866E8]" />
               </div>
-              <div>
-                <span className="text-[11px] font-semibold text-stone-500 uppercase tracking-wider block">
-                  Email Address
-                </span>
-                <a
-                  href="mailto:kuberaistechnologies@gmail.com"
-                  className="text-base font-bold text-[#0866E8] hover:underline transition-colors"
-                >
-                  kuberaistechnologies@gmail.com
-                </a>
-              </div>
+              <a
+                href="mailto:kuberaistechnologies@gmail.com"
+                className="text-base font-bold text-[#0866E8] hover:underline transition-colors"
+              >
+                kuberaistechnologies@gmail.com
+              </a>
             </div>
           </div>
         )}
