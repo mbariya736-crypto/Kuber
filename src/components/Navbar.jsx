@@ -409,7 +409,7 @@ export default function Navbar() {
                               animate={{ opacity: 1, y: 0, scale: 1 }}
                               exit={{ opacity: 0, y: 6, scale: 0.98 }}
                               transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                              className="absolute top-full -left-16 lg:-left-24 pt-2.5 w-[650px] z-50 pointer-events-auto"
+                              className="absolute top-full -left-16 lg:-left-24 pt-2.5 w-[690px] z-50 pointer-events-auto"
                             >
                               <div className="bg-white/98 backdrop-blur-2xl rounded-2xl border border-slate-200/90 shadow-[0_20px_60px_-15px_rgba(8,43,89,0.18)] overflow-hidden flex flex-col relative">
                                 {/* Top Dynamic Gradient Accent Line */}
@@ -426,7 +426,7 @@ export default function Navbar() {
 
                                 <div className="flex">
                                   {/* Level 1: Left Navigation Rail (The 3 Core Practices) */}
-                                  <div className="w-[230px] bg-slate-50/70 border-r border-slate-100 p-2.5 flex flex-col justify-center gap-1.5 shrink-0">
+                                  <div className="w-[245px] bg-slate-50/70 border-r border-slate-100 p-2.5 flex flex-col justify-center gap-1.5 shrink-0">
                                     {serviceItems.map((item) => {
                                       const isHovered = activeHoverCategory === item.id;
                                       const isItemActive = location.pathname === item.path;
@@ -438,7 +438,7 @@ export default function Navbar() {
                                           type="button"
                                           onMouseEnter={() => setActiveHoverCategory(item.id)}
                                           onClick={() => handlePracticeClick(item.path)}
-                                          className={`w-full text-left p-2.5 rounded-xl transition-all duration-200 flex items-center justify-between cursor-pointer border relative overflow-hidden ${
+                                          className={`w-full text-left p-2.5 rounded-xl transition-all duration-150 flex items-center justify-between cursor-pointer border relative overflow-hidden ${
                                             isHovered
                                               ? 'bg-white shadow-xs border-slate-200/90 text-[#082B59]'
                                               : isItemActive
@@ -455,11 +455,11 @@ export default function Navbar() {
                                           )}
 
                                           <div className="flex items-center gap-2.5 min-w-0 pl-1">
-                                            <div className={`p-1.5 rounded-lg border transition-transform duration-200 ${item.borderColor} ${item.bgColor} ${item.color} ${isHovered ? 'scale-105 shadow-2xs' : ''} shrink-0`}>
+                                            <div className={`p-1.5 rounded-lg border transition-transform duration-150 ${item.borderColor} ${item.bgColor} ${item.color} ${isHovered ? 'scale-105 shadow-2xs' : ''} shrink-0`}>
                                               <IconComponent className="w-4 h-4" />
                                             </div>
                                             <div className="min-w-0 flex-1">
-                                              <div className={`text-xs font-bold leading-tight truncate ${isHovered ? 'text-[#0866E8]' : 'text-slate-800'}`}>
+                                              <div className={`text-xs font-bold leading-tight ${isHovered ? 'text-[#0866E8]' : 'text-slate-800'}`}>
                                                 {item.name}
                                               </div>
                                             </div>
@@ -470,11 +470,11 @@ export default function Navbar() {
                                     })}
                                   </div>
 
-                                  {/* Level 2: Right Interactive Sub-Services Grid */}
+                                  {/* Level 2: Right Interactive Sub-Services Grid (Instant Switch, Zero Glitch) */}
                                   <div className="flex-1 p-4 bg-white flex flex-col justify-center min-h-[260px] relative overflow-hidden">
                                     {/* Subtle Ambient Background Aura */}
                                     <div
-                                      className="absolute -top-12 -right-12 w-48 h-48 rounded-full blur-3xl pointer-events-none opacity-40 transition-colors duration-500"
+                                      className="absolute -top-12 -right-12 w-48 h-48 rounded-full blur-3xl pointer-events-none opacity-40 transition-colors duration-300"
                                       style={{
                                         backgroundColor: activeHoverCategory === 'ai-services'
                                           ? '#dbeafe'
@@ -484,56 +484,51 @@ export default function Navbar() {
                                       }}
                                     />
 
-                                    <AnimatePresence mode="wait">
-                                      {(() => {
-                                        const activeCategory = serviceItems.find(c => c.id === activeHoverCategory) || serviceItems[0];
-                                        const CategoryIcon = activeCategory.icon;
+                                    {(() => {
+                                      const activeCategory = serviceItems.find(c => c.id === activeHoverCategory) || serviceItems[0];
+                                      const CategoryIcon = activeCategory.icon;
+                                      const isMultiCol = activeCategory.subServices.length > 5;
 
-                                        return (
-                                          <motion.div
-                                            key={activeCategory.id}
-                                            initial={{ opacity: 0, y: 6 }}
-                                            animate={{ opacity: 1, y: 0 }}
-                                            exit={{ opacity: 0, y: -4 }}
-                                            transition={{ duration: 0.16, ease: "easeOut" }}
-                                            className="flex flex-col h-full relative z-10"
-                                          >
-                                            {/* Sub-services Category Header */}
-                                            <div className="flex items-center gap-2 pb-2.5 mb-3 border-b border-slate-100">
-                                              <div className={`p-1.5 rounded-lg border ${activeCategory.borderColor} ${activeCategory.bgColor} ${activeCategory.color} shadow-2xs`}>
-                                                <CategoryIcon className="w-3.5 h-3.5" />
-                                              </div>
-                                              <span className="text-xs font-extrabold text-[#082B59] uppercase tracking-wider">
-                                                {activeCategory.name}
-                                              </span>
+                                      return (
+                                        <div
+                                          key={activeCategory.id}
+                                          className="flex flex-col h-full relative z-10 animate-in fade-in duration-150"
+                                        >
+                                          {/* Sub-services Category Header */}
+                                          <div className="flex items-center gap-2 pb-2.5 mb-2.5 border-b border-slate-100">
+                                            <div className={`p-1.5 rounded-lg border ${activeCategory.borderColor} ${activeCategory.bgColor} ${activeCategory.color} shadow-2xs`}>
+                                              <CategoryIcon className="w-3.5 h-3.5" />
                                             </div>
+                                            <span className="text-xs font-extrabold text-[#082B59] uppercase tracking-wider">
+                                              {activeCategory.name}
+                                            </span>
+                                          </div>
 
-                                            {/* Sleek Vertical List with Bullet Dots matching Reference Image */}
-                                            <div className="flex flex-col space-y-1 py-1">
-                                              {activeCategory.subServices.map((subName) => (
-                                                <button
-                                                  key={subName}
-                                                  type="button"
-                                                  onClick={() => handlePracticeClick(activeCategory.path)}
-                                                  className="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-blue-50/70 transition-all duration-150 flex items-center justify-between group cursor-pointer"
-                                                >
-                                                  <div className="flex items-center gap-2.5 min-w-0">
-                                                    <span
-                                                      className="w-1.5 h-1.5 rounded-full shrink-0 transition-transform duration-200 group-hover:scale-125"
-                                                      style={{ backgroundColor: activeCategory.activeColor }}
-                                                    />
-                                                    <span className="text-[13px] font-semibold text-slate-700 group-hover:text-[#0866E8] transition-colors leading-tight truncate">
-                                                      {subName}
-                                                    </span>
-                                                  </div>
-                                                  <ArrowRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-[#0866E8] group-hover:translate-x-0.5 transition-all opacity-0 group-hover:opacity-100 shrink-0 ml-1" />
-                                                </button>
-                                              ))}
-                                            </div>
-                                          </motion.div>
-                                        );
-                                      })()}
-                                    </AnimatePresence>
+                                          {/* Sleek List / Two-Column Grid for smooth fit without overflow */}
+                                          <div className={isMultiCol ? "grid grid-cols-2 gap-x-2 gap-y-0.5" : "flex flex-col space-y-1"}>
+                                            {activeCategory.subServices.map((subName) => (
+                                              <button
+                                                key={subName}
+                                                type="button"
+                                                onClick={() => handlePracticeClick(activeCategory.path)}
+                                                className="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-blue-50/70 transition-all duration-150 flex items-center justify-between group cursor-pointer"
+                                              >
+                                                <div className="flex items-center gap-2 min-w-0">
+                                                  <span
+                                                    className="w-1.5 h-1.5 rounded-full shrink-0 transition-transform duration-200 group-hover:scale-125"
+                                                    style={{ backgroundColor: activeCategory.activeColor }}
+                                                  />
+                                                  <span className="text-[12.5px] font-semibold text-slate-700 group-hover:text-[#0866E8] transition-colors leading-tight truncate">
+                                                    {subName}
+                                                  </span>
+                                                </div>
+                                                <ArrowRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-[#0866E8] group-hover:translate-x-0.5 transition-all opacity-0 group-hover:opacity-100 shrink-0 ml-1" />
+                                              </button>
+                                            ))}
+                                          </div>
+                                        </div>
+                                      );
+                                    })()}
                                   </div>
                                 </div>
                               </div>

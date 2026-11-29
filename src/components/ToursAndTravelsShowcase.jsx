@@ -234,5 +234,7 @@ export default function ToursAndTravelsShowcase({ onOpenContact }) {
         ))}
       </div>
     </section>
-  );
+
+
+);
 }
