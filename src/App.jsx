@@ -1,6 +1,6 @@
 import React, { useCallback, useState } from 'react';
 import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence } from 'framer-motion';
 
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -73,31 +73,20 @@ export default function App() {
       {/* Floating Rounded Navbar (Hidden on service/project detail pages) */}
       {!hideMainNavbarAndFooter && <Navbar />}
 
-      {/* Main Routed Content with Smooth Page Transitions */}
+      {/* Main Routed Content */}
       <main className="flex-grow flex flex-col relative z-10">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={location.pathname}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-            className="flex-grow flex flex-col"
-          >
-            <Routes location={location} key={location.pathname}>
-              <Route path="/" element={<HomePage onOpenModal={handleOpenModal} />} />
-              <Route path="/about" element={<AboutPage onOpenModal={handleOpenModal} />} />
-              <Route path="/services" element={<ServicesPage onOpenModal={handleOpenModal} />} />
-              <Route path="/services/ai-services" element={<ServiceDetailPage practiceId="ai-services" />} />
-              <Route path="/services/cyber-security" element={<ServiceDetailPage practiceId="cyber-security" />} />
-              <Route path="/services/ai-films" element={<ServiceDetailPage practiceId="ai-films" />} />
-              <Route path="/services/:practiceId" element={<ServiceDetailPage />} />
-              <Route path="/portfolio/:projectId" element={<ProjectDetailPage />} />
-              <Route path="/contact" element={<ContactPage />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </motion.div>
-        </AnimatePresence>
+        <Routes>
+          <Route path="/" element={<HomePage onOpenModal={handleOpenModal} />} />
+          <Route path="/about" element={<AboutPage onOpenModal={handleOpenModal} />} />
+          <Route path="/services" element={<ServicesPage onOpenModal={handleOpenModal} />} />
+          <Route path="/services/ai-services" element={<ServiceDetailPage practiceId="ai-services" />} />
+          <Route path="/services/cyber-security" element={<ServiceDetailPage practiceId="cyber-security" />} />
+          <Route path="/services/ai-films" element={<ServiceDetailPage practiceId="ai-films" />} />
+          <Route path="/services/:practiceId" element={<ServiceDetailPage />} />
+          <Route path="/portfolio/:projectId" element={<ProjectDetailPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </main>
 
       {/* Corporate Navy Footer (Hidden on service/project detail pages) */}
