@@ -10,6 +10,9 @@ import {
   Loader2
 } from 'lucide-react';
 
+const CONTACT_EMAIL = 'kuberaistechnologies@gmail.com';
+const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
+
 export default function Contact() {
   const shouldReduceMotion = useReducedMotion();
   const [formData, setFormData] = useState({
@@ -25,6 +28,7 @@ export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState({});
+  const [submitError, setSubmitError] = useState('');
 
   const validate = () => {
     const errs = {};
@@ -59,9 +63,12 @@ export default function Contact() {
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: '' }));
     }
+    if (submitError) {
+      setSubmitError('');
+    }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
@@ -69,19 +76,60 @@ export default function Contact() {
       return;
     }
 
+    setSubmitError('');
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
+
+    try {
+      const fullName = `${formData.firstName.trim()} ${formData.lastName.trim()}`;
+      const response = await fetch(FORMSUBMIT_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          Name: fullName,
+          Email: formData.email.trim(),
+          Phone: formData.phone.trim(),
+          Country: formData.country.trim() || 'Not specified',
+          Service: formData.service,
+          Message: formData.message.trim(),
+          _subject: `New Inquiry: ${formData.service} - ${fullName}`,
+          _replyto: formData.email.trim(),
+          _template: 'table',
+          _captcha: 'false'
+        })
+      });
+
+      const data = await response.json().catch(() => ({}));
+      const isSuccess =
+        response.ok && (data.success === true || data.success === 'true');
+
+      if (!isSuccess) {
+        const message =
+          typeof data.message === 'string' && data.message.trim()
+            ? data.message
+            : 'Unable to send your inquiry right now. Please try again or email us directly.';
+        throw new Error(message);
+      }
+
       setSubmitted(true);
-    }, 700);
+    } catch (error) {
+      setSubmitError(
+        error?.message ||
+          `Network error while sending inquiry. Please try again or email ${CONTACT_EMAIL} directly.`
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   const contactCards = [
     {
       id: 'email',
       name: 'Email Address',
-      value: 'kuberaistechnologies@gmail.com',
-      href: 'mailto:kuberaistechnologies@gmail.com',
+      value: CONTACT_EMAIL,
+      href: `mailto:${CONTACT_EMAIL}`,
       isExternal: false,
       icon: Mail,
       iconStyle: 'bg-[#0866E8] text-white',
@@ -200,6 +248,7 @@ export default function Contact() {
                     type="button"
                     onClick={() => {
                       setSubmitted(false);
+                      setSubmitError('');
                       setFormData({
                         firstName: '',
                         lastName: '',
@@ -417,6 +466,17 @@ export default function Contact() {
                       </p>
                     )}
                   </div>
+
+                  {/* Submit Error */}
+                  {submitError && (
+                    <div
+                      role="alert"
+                      className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs sm:text-sm text-rose-700 flex items-start gap-2.5"
+                    >
+                      <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-500" />
+                      <span>{submitError}</span>
+                    </div>
+                  )}
 
                   {/* Submit Button */}
                   <button
