@@ -12,6 +12,7 @@ import {
   CyberSecurityExperience,
   AIFilmStudioExperience
 } from '../components/PracticeExperience';
+import { buildContactPath } from '../utils/contactLink';
 
 export default function ServiceDetailPage({ practiceId: propPracticeId }) {
   const { practiceId: paramPracticeId } = useParams();
@@ -67,8 +68,8 @@ export default function ServiceDetailPage({ practiceId: propPracticeId }) {
   const meta = serviceMeta[normalizedId] || serviceMeta['ai-services'];
   const Icon = meta.icon;
 
-  const handleOpenContact = () => {
-    navigate('/contact');
+  const handleOpenContact = (payload) => {
+    navigate(buildContactPath(payload));
   };
 
   return (

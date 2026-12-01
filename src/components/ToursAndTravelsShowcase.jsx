@@ -224,8 +224,13 @@ export default function ToursAndTravelsShowcase({ onOpenContact }) {
             {onOpenContact && (
               <button
                 type="button"
-                onClick={onOpenContact}
-                className="mt-5 w-full rounded-xl border border-teal-700 px-4 py-2.5 text-sm font-semibold text-teal-800 transition-colors hover:bg-teal-700 hover:text-white"
+                onClick={() =>
+                  onOpenContact({
+                    service: 'AI Workflow Automation',
+                    message: `Hello, I would like to enquire about the ${travelPackage.name} (${travelPackage.destinations}, ${travelPackage.duration}).`
+                  })
+                }
+                className="mt-5 w-full rounded-xl border border-teal-700 px-4 py-2.5 text-sm font-semibold text-teal-800 transition-colors hover:bg-teal-700 hover:text-white cursor-pointer"
               >
                 Enquire
               </button>

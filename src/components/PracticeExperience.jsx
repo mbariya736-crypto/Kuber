@@ -814,7 +814,7 @@ export function AIServicesExperience({ onOpenContact }) {
                     <div className="pt-2">
                       <button
                         type="button"
-                        onClick={onOpenContact}
+                        onClick={() => onOpenContact?.('AI Workflow Automation')}
                         className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-[#0866E8] hover:bg-[#0756C5] shadow-sm transition-all cursor-pointer w-fit"
                       >
                         <span>Speak With Our Team</span>
@@ -855,7 +855,12 @@ export function AIServicesExperience({ onOpenContact }) {
                     <div className="pt-2">
                       <button
                         type="button"
-                        onClick={onOpenContact}
+                        onClick={() =>
+                          onOpenContact?.({
+                            service: 'AI Workflow Automation',
+                            message: 'Hello, I would like a demo of the Tours & Travels Enquiry Management solution.'
+                          })
+                        }
                         className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-teal-600 hover:bg-teal-700 shadow-sm transition-all cursor-pointer w-fit"
                       >
                         <span>Request Solution Demo</span>
@@ -896,7 +901,12 @@ export function AIServicesExperience({ onOpenContact }) {
                     <div className="pt-2">
                       <button
                         type="button"
-                        onClick={onOpenContact}
+                        onClick={() =>
+                          onOpenContact?.({
+                            service: 'AI Sales & Lead Agent',
+                            message: 'Hello, I would like a demo of the Real Estate Lead Management AI solution.'
+                          })
+                        }
                         className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-[#0866E8] hover:bg-[#0756C5] shadow-sm transition-all cursor-pointer w-fit"
                       >
                         <span>Request Solution Demo</span>
@@ -976,7 +986,7 @@ export function AIServicesExperience({ onOpenContact }) {
                   </div>
                   <button
                     type="button"
-                    onClick={onOpenContact}
+                    onClick={() => onOpenContact?.(solution.title)}
                     className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0866E8] hover:text-[#0756C5] transition-colors cursor-pointer w-fit"
                   >
                     <span>Learn More →</span>
@@ -1049,7 +1059,7 @@ export function CyberSecurityExperience({ onOpenContact }) {
             </div>
             <button
               type="button"
-              onClick={onOpenContact}
+              onClick={() => onOpenContact?.(service.title)}
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-600 hover:text-emerald-700 transition-colors cursor-pointer w-fit"
             >
               <span>Learn More →</span>
@@ -1147,7 +1157,7 @@ export function AIFilmStudioExperience({ onOpenContact }) {
             </div>
             <button
               type="button"
-              onClick={onOpenContact}
+              onClick={() => onOpenContact?.(service.title)}
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-700 hover:text-cyan-800 transition-colors cursor-pointer w-fit"
             >
               <span>Learn More →</span>
@@ -1258,9 +1268,9 @@ export default function PracticeExperience({ practiceId, onClose, onOpenContact 
 
       {/* Experience Body */}
       <main className="flex-1 flex flex-col justify-between relative">
-        {effectivePracticeId === 'ai-services' && <AIServicesExperience onOpenContact={() => { onClose(); if (onOpenContact) onOpenContact(); }} />}
-        {effectivePracticeId === 'cyber-security' && <CyberSecurityExperience onOpenContact={() => { onClose(); if (onOpenContact) onOpenContact(); }} />}
-        {effectivePracticeId === 'ai-films' && <AIFilmStudioExperience onOpenContact={() => { onClose(); if (onOpenContact) onOpenContact(); }} />}
+        {effectivePracticeId === 'ai-services' && <AIServicesExperience onOpenContact={(payload) => { onClose(); if (onOpenContact) onOpenContact(payload); }} />}
+        {effectivePracticeId === 'cyber-security' && <CyberSecurityExperience onOpenContact={(payload) => { onClose(); if (onOpenContact) onOpenContact(payload); }} />}
+        {effectivePracticeId === 'ai-films' && <AIFilmStudioExperience onOpenContact={(payload) => { onClose(); if (onOpenContact) onOpenContact(payload); }} />}
       </main>
 
       {/* Footer Navigation */}

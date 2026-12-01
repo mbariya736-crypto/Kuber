@@ -8,6 +8,7 @@ import {
   Film
 } from 'lucide-react';
 import PracticeExperience from './PracticeExperience';
+import { buildContactPath } from '../utils/contactLink';
 
 /* ========================================================================= */
 /* SERVICE CARD COMPONENT (Clean, Focused, Human-Designed)                    */
@@ -222,12 +223,17 @@ export default function Services({ onOpenModal, routePracticeId, onPracticeChang
           <PracticeExperience
             practiceId={activePracticeExperience}
             onClose={handleClosePractice}
-            onOpenContact={() => {
+            onOpenContact={(payload) => {
               handleClosePractice();
-              const contactEl = document.getElementById('contact');
-              if (contactEl) {
-                contactEl.scrollIntoView({ behavior: 'smooth' });
+              const targetPath = buildContactPath(payload);
+              if (targetPath === '/contact') {
+                const contactEl = document.getElementById('contact');
+                if (contactEl) {
+                  contactEl.scrollIntoView({ behavior: 'smooth' });
+                  return;
+                }
               }
+              navigate(targetPath);
             }}
           />
         )}

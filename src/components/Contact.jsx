@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   Mail,
@@ -15,20 +16,40 @@ const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
 
 export default function Contact() {
   const shouldReduceMotion = useReducedMotion();
+  const [searchParams] = useSearchParams();
   const [formData, setFormData] = useState({
     firstName: '',
     lastName: '',
     phone: '',
     country: '',
     email: '',
-    service: '',
-    message: ''
+    service: searchParams.get('service') || '',
+    message: searchParams.get('message') || ''
   });
 
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState({});
   const [submitError, setSubmitError] = useState('');
+
+  useEffect(() => {
+    const prefilledService = searchParams.get('service');
+    const prefilledMessage = searchParams.get('message');
+    if (prefilledService || prefilledMessage) {
+      setSubmitted(false);
+      setSubmitError('');
+      setFormData((prev) => ({
+        ...prev,
+        service: prefilledService || prev.service,
+        message: prefilledMessage || prev.message
+      }));
+      setErrors((prev) => ({
+        ...prev,
+        service: prefilledService ? '' : prev.service,
+        message: prefilledMessage ? '' : prev.message
+      }));
+    }
+  }, [searchParams]);
 
   const validate = () => {
     const errs = {};
@@ -38,9 +59,10 @@ export default function Contact() {
     if (!formData.lastName.trim()) {
       errs.lastName = 'Last name is required';
     }
+    const phoneDigits = formData.phone.replace(/\D/g, '');
     if (!formData.phone.trim()) {
       errs.phone = 'Contact number is required';
-    } else if (formData.phone.trim().length < 7) {
+    } else if (phoneDigits.length < 7) {
       errs.phone = 'Please enter a valid contact number';
     }
     if (!formData.email.trim()) {
