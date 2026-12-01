@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 
 const CONTACT_EMAIL = 'kuberaistechnologies@gmail.com';
-const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
+const CONTACT_API_ENDPOINT = '/api/contact';
 
 export default function Contact() {
   const shouldReduceMotion = useReducedMotion();
@@ -102,30 +102,28 @@ export default function Contact() {
     setLoading(true);
 
     try {
-      const fullName = `${formData.firstName.trim()} ${formData.lastName.trim()}`;
-      const response = await fetch(FORMSUBMIT_ENDPOINT, {
+      const response = await fetch(CONTACT_API_ENDPOINT, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json'
         },
         body: JSON.stringify({
-          Name: fullName,
-          Email: formData.email.trim(),
-          Phone: formData.phone.trim(),
-          Country: formData.country.trim() || 'Not specified',
-          Service: formData.service,
-          Message: formData.message.trim(),
-          _subject: `New Inquiry: ${formData.service} - ${fullName}`,
-          _replyto: formData.email.trim(),
-          _template: 'table',
-          _captcha: 'false'
+          firstName: formData.firstName.trim(),
+          lastName: formData.lastName.trim(),
+          phone: formData.phone.trim(),
+          country: formData.country.trim() || 'Not specified',
+          email: formData.email.trim(),
+          service: formData.service,
+          message: formData.message.trim()
         })
       });
 
-      const data = await response.json().catch(() => ({}));
-      const isSuccess =
-        response.ok && (data.success === true || data.success === 'true');
+      const contentType = response.headers.get('content-type') || '';
+      const data = contentType.includes('application/json')
+        ? await response.json().catch(() => ({}))
+        : {};
+      const isSuccess = response.ok && data.success === true;
 
       if (!isSuccess) {
         const message =
@@ -264,7 +262,7 @@ export default function Contact() {
                     Inquiry Sent Successfully
                   </h3>
                   <p className="text-slate-600 max-w-md mx-auto text-sm leading-relaxed mb-5 font-normal">
-                    Thank you, <strong className="text-slate-800">{formData.firstName} {formData.lastName}</strong>. We've received your inquiry and will reply shortly.
+                    Thank you, <strong className="text-slate-800">{formData.firstName} {formData.lastName}</strong>. We've received your inquiry and sent a confirmation email to <strong className="text-slate-800">{formData.email}</strong>.
                   </p>
                   <button
                     type="button"
