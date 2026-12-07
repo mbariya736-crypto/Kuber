@@ -399,11 +399,10 @@ function AnimatedServiceVisual({ variant, src, alt }) {
       />
       <div
         aria-hidden="true"
-        className={`absolute inset-0 ${
-          isFilm
-            ? 'bg-gradient-to-tr from-slate-950/45 via-transparent to-amber-300/10'
-            : 'bg-gradient-to-tr from-emerald-950/35 via-transparent to-blue-950/20'
-        }`}
+        className={`absolute inset-0 ${isFilm
+          ? 'bg-gradient-to-tr from-slate-950/45 via-transparent to-amber-300/10'
+          : 'bg-gradient-to-tr from-emerald-950/35 via-transparent to-blue-950/20'
+          }`}
       />
 
       {isFilm ? (
@@ -1029,9 +1028,7 @@ export function CyberSecurityExperience({ onOpenContact }) {
           <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-[#082B59] tracking-tight leading-[1.15] mb-3">
             Cyber Security Services
           </h1>
-          <p className="text-sm sm:text-base lg:text-lg text-slate-600 font-normal leading-relaxed">
-            Testing and hardening of your applications and APIs so attackers find nothing easy to exploit.
-          </p>
+
         </div>
         <div className="lg:col-span-6">
           <AnimatedServiceVisual
