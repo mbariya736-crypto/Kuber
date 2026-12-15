@@ -129,6 +129,8 @@ export default function Contact() {
         const message =
           typeof data.message === 'string' && data.message.trim()
             ? data.message
+            : response.status === 404
+            ? `Contact API endpoint was not found (404). Please redeploy or email ${CONTACT_EMAIL} directly.`
             : 'Unable to send your inquiry right now. Please try again or email us directly.';
         throw new Error(message);
       }
