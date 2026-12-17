@@ -409,9 +409,9 @@ export default function Navbar() {
                               animate={{ opacity: 1, y: 0, scale: 1 }}
                               exit={{ opacity: 0, y: 6, scale: 0.98 }}
                               transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                              className="absolute top-full -left-16 lg:-left-24 pt-2.5 w-[690px] z-50 pointer-events-auto"
+                              className="absolute top-full -left-20 lg:-left-32 xl:-left-28 pt-2.5 w-[760px] max-w-[calc(100vw-2rem)] z-50 pointer-events-auto"
                             >
-                              <div className="bg-white/98 backdrop-blur-2xl rounded-2xl border border-slate-200/90 shadow-[0_20px_60px_-15px_rgba(8,43,89,0.18)] overflow-hidden flex flex-col relative">
+                              <div className="bg-white rounded-2xl border border-slate-200 shadow-[0_20px_60px_-15px_rgba(8,43,89,0.18)] overflow-hidden flex flex-col relative">
                                 {/* Top Dynamic Gradient Accent Line */}
                                 <div
                                   className="h-[2.5px] w-full transition-all duration-300"
@@ -426,7 +426,7 @@ export default function Navbar() {
 
                                 <div className="flex">
                                   {/* Level 1: Left Navigation Rail (The 3 Core Practices) */}
-                                  <div className="w-[245px] bg-slate-50/70 border-r border-slate-100 p-2.5 flex flex-col justify-center gap-1.5 shrink-0">
+                                  <div className="w-[245px] bg-slate-50 border-r border-slate-100 p-2.5 flex flex-col justify-center gap-1.5 shrink-0">
                                     {serviceItems.map((item) => {
                                       const isHovered = activeHoverCategory === item.id;
                                       const isItemActive = location.pathname === item.path;
@@ -518,7 +518,7 @@ export default function Navbar() {
                                                     className="w-1.5 h-1.5 rounded-full shrink-0 transition-transform duration-200 group-hover:scale-125"
                                                     style={{ backgroundColor: activeCategory.activeColor }}
                                                   />
-                                                  <span className="text-[12.5px] font-semibold text-slate-700 group-hover:text-[#0866E8] transition-colors leading-tight truncate">
+                                                  <span className="text-[12.5px] font-semibold text-slate-700 group-hover:text-[#0866E8] transition-colors leading-snug">
                                                     {subName}
                                                   </span>
                                                 </div>
@@ -598,7 +598,7 @@ export default function Navbar() {
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
                 transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                className="lg:hidden w-full flex flex-col overflow-hidden bg-white/98 backdrop-blur-2xl relative"
+                className="lg:hidden w-full flex flex-col overflow-hidden bg-white relative"
                 style={{
                   maxHeight: 'calc(100vh - 84px - env(safe-area-inset-bottom, 0px))'
                 }}
