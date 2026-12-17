@@ -527,24 +527,6 @@ export default function Contact() {
 
         </div>
 
-        {/* Powered By Link */}
-        <div className="mt-8 sm:mt-10 pt-4 flex justify-center">
-          <a
-            href="https://tejaskpaisoftware.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-medium uppercase tracking-[0.18em] text-slate-400 hover:text-slate-600 transition-colors duration-200 group"
-          >
-            <span>POWERED BY</span>
-            <img
-              src="/images/tejaskp-logo.webp"
-              alt="TEJASKP AI SOFTWARE"
-              className="w-4 h-4 sm:w-[18px] sm:h-[18px] rounded-[3px] object-cover grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-200"
-            />
-            <span>TEJASKP AI SOFTWARE</span>
-          </a>
-        </div>
-
       </div>
     </section>
   );
