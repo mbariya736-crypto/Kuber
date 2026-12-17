@@ -1,10 +1,11 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { PhoneCall } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 
 export default function FloatingSideActions() {
   const location = useLocation();
+  const shouldReduceMotion = useReducedMotion();
 
   const handleContactClick = (e) => {
     if (location.pathname === '/') {
@@ -16,10 +17,18 @@ export default function FloatingSideActions() {
     }
   };
 
+  const buttonMotion = shouldReduceMotion
+    ? {}
+    : {
+        whileHover: { scale: 1.05, y: -2 },
+        whileTap: { scale: 0.95 },
+        transition: { duration: 0.18, ease: 'easeOut' }
+      };
+
   return (
     <aside
       aria-label="Quick Connect Options"
-      className="fixed right-3 sm:right-6 bottom-6 z-40 flex flex-col items-end gap-3 pointer-events-auto select-none"
+      className="fixed right-3 sm:right-5 bottom-4 sm:bottom-5 z-40 flex flex-col items-center gap-2.5 p-1.5 rounded-full bg-[#082B59]/15 backdrop-blur-md border border-white/30 shadow-[0_10px_30px_rgba(8,43,89,0.18)] pointer-events-auto select-none"
     >
       {/* 1. WHATSAPP ACTION BUTTON */}
       <motion.a
@@ -27,13 +36,12 @@ export default function FloatingSideActions() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Direct WhatsApp Chat"
-        whileHover={{ scale: 1.08, y: -2 }}
-        whileTap={{ scale: 0.94 }}
-        className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-tr from-emerald-600 via-emerald-500 to-teal-400 text-white flex items-center justify-center shadow-lg shadow-emerald-500/25 hover:shadow-xl hover:shadow-emerald-500/40 border-2 border-white/90 transition-shadow duration-300 group cursor-pointer"
+        title="Chat on WhatsApp"
+        {...buttonMotion}
+        className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gradient-to-tr from-emerald-600 via-emerald-500 to-teal-400 text-white flex items-center justify-center shadow-md shadow-emerald-600/25 hover:shadow-lg hover:shadow-emerald-500/35 ring-1 ring-white/40 transition-shadow duration-200 group cursor-pointer"
       >
-        {/* SVG WhatsApp Style Icon */}
         <svg
-          className="w-6 h-6 sm:w-7 sm:h-7 fill-current relative z-10 transition-transform duration-300 group-hover:rotate-6"
+          className="w-5 h-5 sm:w-6 sm:h-6 fill-current relative z-10 transition-transform duration-200 group-hover:scale-105"
           viewBox="0 0 24 24"
         >
           <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.275.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.099.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.152.569 4.17 1.564 5.917l-1.564 5.711 5.86-1.537c1.704.931 3.659 1.465 5.74 1.465 6.627 0 12-5.373 12-12s-5.373-12-12-12z" />
@@ -45,13 +53,13 @@ export default function FloatingSideActions() {
         to="/contact"
         onClick={handleContactClick}
         aria-label="Direct Contact and Inquiry"
+        title="Contact Us"
       >
         <motion.div
-          whileHover={{ scale: 1.08, y: -2 }}
-          whileTap={{ scale: 0.94 }}
-          className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-tr from-[#082B59] via-[#0866E8] to-[#00B9E8] text-white flex items-center justify-center shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/40 border-2 border-white/90 transition-shadow duration-300 group cursor-pointer"
+          {...buttonMotion}
+          className="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-gradient-to-tr from-[#082B59] via-[#0866E8] to-[#00B9E8] text-white flex items-center justify-center shadow-md shadow-blue-600/25 hover:shadow-lg hover:shadow-blue-500/35 ring-1 ring-white/40 transition-shadow duration-200 group cursor-pointer"
         >
-          <PhoneCall className="w-5 h-5 sm:w-6 sm:h-6 relative z-10 transition-transform duration-300 group-hover:-rotate-12" />
+          <PhoneCall className="w-5 h-5 relative z-10 transition-transform duration-200 group-hover:scale-105" />
         </motion.div>
       </Link>
     </aside>
